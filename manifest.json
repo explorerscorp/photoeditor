@@ -1,0 +1,16 @@
+{
+  "name": "RevoPhotoCleaner Web Pro",
+  "short_name": "RevoCleaner",
+  "description": "Editor local premium para borrar objetos, clonar zonas y exportar imágenes.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050b12",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="RevoPhotoCleaner">
+  <defs>
+    <linearGradient id="g" x1="20" y1="20" x2="236" y2="236" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563eb"/>
+      <stop offset="0.55" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1d4ed8" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="24" y="24" width="208" height="208" rx="52" fill="url(#g)" filter="url(#s)"/>
+  <path d="M76 92c0-12.15 9.85-22 22-22h52c25.4 0 46 20.6 46 46 0 17.95-10.28 33.5-25.28 41.08l24.41 31.02c3.74 4.75.36 11.7-5.68 11.7h-24.6c-4.4 0-8.57-2.01-11.31-5.45L132 167h-18v18c0 8.28-6.72 15-15 15h-8c-8.28 0-15-6.72-15-15V92Zm38 43h34c10.5 0 19-8.5 19-19s-8.5-19-19-19h-34v38Z" fill="white"/>
+  <circle cx="180" cy="78" r="14" fill="#bbf7d0"/>
+</svg>

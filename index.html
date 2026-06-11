@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RevoPhotoCleaner Web Pro v1.1</title>
+  <meta name="description" content="Editor local premium para borrar texto/objetos, clonar zonas y exportar imágenes." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app shell-dark">
+    <header class="topbar glass-panel premium-topbar">
+      <div class="brand-block">
+        <div class="brand-icon">R</div>
+        <div>
+          <div class="brand-title">RevoPhotoCleaner <span>Web Pro</span></div>
+          <div class="brand-subtitle">v1.1 · Smart Select · Clonado · Exportación local</div>
+        </div>
+      </div>
+
+      <nav class="top-actions compact-actions">
+        <label class="btn btn-primary file-action" title="Abrir imagen">
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/tiff" hidden />
+          <span>📂</span><strong>Abrir</strong>
+        </label>
+        <button id="savePngBtn" class="btn" title="Exportar PNG">PNG</button>
+        <button id="saveJpgBtn" class="btn" title="Exportar JPG">JPG</button>
+        <button id="resetBtn" class="btn btn-danger-soft" title="Restablecer imagen">Reset</button>
+        <button id="themeBtn" class="btn btn-icon" title="Claro / Oscuro">🌙</button>
+      </nav>
+    </header>
+
+    <main class="workspace premium-workspace">
+      <section class="stage glass-panel premium-stage" id="dropZone">
+        <canvas id="editorCanvas" aria-label="Editor de imagen"></canvas>
+
+        <div class="stage-toolbar floating-status">
+          <div class="status-chip" id="modeChip">🧽 Modo: Borrar</div>
+          <div class="status-chip" id="imageChip">Sin imagen cargada</div>
+          <div class="status-chip" id="zoomChip">Zoom 100%</div>
+          <div class="status-chip" id="maskChip">Máscara 0 px</div>
+        </div>
+
+        <aside class="left-panel glass-panel floating-panel floating-tools">
+          <div class="panel-section compact-section">
+            <div class="section-title">Herramientas</div>
+            <div class="tool-grid premium-tool-grid">
+              <button class="tool-btn active" data-tool="mask" title="Pintar máscara para borrar">🧽<span>Borrar</span></button>
+              <button class="tool-btn" data-tool="clone" title="Alt + clic para origen, luego pinta">🖌<span>Clonar</span></button>
+              <button class="tool-btn" data-tool="pan" title="Mover imagen">✋<span>Mover</span></button>
+            </div>
+          </div>
+
+          <div class="panel-section smart-card">
+            <div class="section-title">Smart Select</div>
+            <button id="autoSelectBtn" class="btn btn-wide btn-accent">🎯 Auto</button>
+            <button id="selectCursorBtn" class="btn btn-wide">📍 Cursor</button>
+            <div class="range-row">
+              <label for="sensitivityRange">Sensib.</label>
+              <output id="sensitivityValue">52</output>
+            </div>
+            <input id="sensitivityRange" class="range" type="range" min="10" max="95" value="52" />
+            <div class="mini-actions">
+              <button id="expandMaskBtn" class="mini-btn" title="Expandir máscara">➕</button>
+              <button id="smoothMaskBtn" class="mini-btn" title="Suavizar máscara">〰</button>
+              <button id="clearMaskBtn" class="mini-btn" title="Limpiar máscara">✖</button>
+            </div>
+            <button id="applyEraseBtn" class="btn btn-wide btn-success">✨ Aplicar</button>
+          </div>
+
+          <div class="panel-section brush-card">
+            <div class="section-title">Pincel</div>
+            <div class="range-row">
+              <label for="brushSizeRange">Tamaño</label>
+              <output id="brushSizeValue">34 px</output>
+            </div>
+            <input id="brushSizeRange" class="range" type="range" min="4" max="180" value="34" />
+            <div class="range-row">
+              <label for="strengthRange">Fuerza</label>
+              <output id="strengthValue">86%</output>
+            </div>
+            <input id="strengthRange" class="range" type="range" min="10" max="100" value="86" />
+          </div>
+        </aside>
+
+        <aside class="right-panel glass-panel floating-panel floating-inspector">
+          <div class="panel-section inspector-card">
+            <div class="section-title">Inspector</div>
+            <div class="metric-card compact-metric">
+              <span>Imagen</span>
+              <strong id="sizeMetric">—</strong>
+            </div>
+            <div class="metric-card compact-metric">
+              <span>Archivo</span>
+              <strong id="fileMetric">—</strong>
+            </div>
+            <div class="metric-card compact-metric">
+              <span>Historial</span>
+              <strong id="historyMetric">0 pasos</strong>
+            </div>
+          </div>
+
+          <div class="panel-section export-card compact-export">
+            <div class="section-title">Salida</div>
+            <button id="copyBtn" class="btn btn-wide">📋 Copiar</button>
+            <button id="openFolderHintBtn" class="btn btn-wide">📁 Descargas</button>
+            <p class="small-note">Procesamiento 100% local.</p>
+          </div>
+        </aside>
+
+        <div class="floating-command-dock glass-panel">
+          <div class="dock-group">
+            <button id="undoBtn" class="dock-btn" title="Deshacer">↶</button>
+            <button id="redoBtn" class="dock-btn" title="Rehacer">↷</button>
+          </div>
+          <div class="dock-separator"></div>
+          <div class="dock-group">
+            <button id="fitBtn" class="dock-btn" title="Ajustar a pantalla">⛶</button>
+            <button id="actualBtn" class="dock-btn" title="Tamaño real 1:1">1:1</button>
+          </div>
+          <div class="dock-separator"></div>
+          <button id="compareBtn" class="dock-btn dock-wide" title="Mantener presionado para ver original">👁 Original</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-card premium-empty-card">
+            <div class="empty-icon">🖼️</div>
+            <h1>Suelta una imagen aquí</h1>
+            <p>Arrastra una foto, elimina fechas/textos/objetos y exporta el resultado en segundos.</p>
+            <label class="btn btn-primary file-action large">
+              <input id="fileInputEmpty" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/tiff" hidden />
+              📂 Seleccionar imagen
+            </label>
+            <div class="formats">JPG · PNG · WEBP · BMP · TIFF</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottombar glass-panel premium-bottombar">
+      <div id="statusText">Listo. Carga una imagen para empezar.</div>
+      <div class="bottom-actions">
+        <span>Rueda: zoom</span>
+        <span>Espacio + arrastrar: mover</span>
+        <span>Alt + clic: origen clon</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
